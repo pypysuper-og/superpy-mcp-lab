@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import json
 import math
+import sys
 
 CATALOG = Path(__file__).resolve().parents[1] / "catalog" / "capabilities.json"
 MARKETS = {"台股": "tw", "美股複委託": "us", "國內期選": "fut", "國外期選": "ovfut"}
@@ -294,9 +295,21 @@ def schema_for(sdk, fields, backend):
     raise ValueError("unknown SDK member")
 
 
-def build(backend="offline", markets=("tw", "us", "fut", "ovfut"), profile="all",
+def connection_defaults(backend=None, login_source=None, *, live_orders=False):
+    """Select the connection without accessing the SDK, network, or credentials."""
+    if backend is None:
+        if live_orders:
+            raise ValueError("--allow-live-orders requires explicit --backend sdk-live")
+        backend = "sdk-live"
+    if login_source is None:
+        login_source = "windows" if backend == "sdk-live" and sys.platform == "win32" else "env"
+    return backend, login_source
+
+
+def build(backend=None, markets=("tw", "us", "fut", "ovfut"), profile="all",
           readonly=False, analytics=False, exports=False, test_orders=False, live_orders=False,
-          login_source="env"):
+          login_source=None):
+    backend, login_source = connection_defaults(backend, login_source, live_orders=live_orders)
     enabled = set(markets)
     if login_source not in ("env", "windows") or (login_source == "windows" and (
             backend not in ("sdk-live", "sdk-test"))):

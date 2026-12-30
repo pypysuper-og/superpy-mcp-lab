@@ -13,7 +13,7 @@ import time
 
 from .diagnostics import Report, TableOutput
 from .offline import Offline
-from .registry import ACCOUNT, TRADING, ENUM_FIELDS, INVENTORY, LOGIN, QUOTES, Problem, build, validate
+from .registry import ACCOUNT, TRADING, ENUM_FIELDS, INVENTORY, LOGIN, QUOTES, Problem, build, connection_defaults, validate
 from .transport import Results, Streams, token, freeze
 
 
@@ -25,7 +25,7 @@ ACCOUNT_MARKETS = {"證券": {"tw"}, "期貨": {"fut", "ovfut"}, "外期": {"ovf
 
 @dataclass(frozen=True)
 class Settings:
-    backend: str = "offline"
+    backend: str | None = None
     markets: tuple = ("tw", "us", "fut", "ovfut")
     profile: str = "all"
     readonly: bool = False
@@ -39,10 +39,17 @@ class Settings:
     trace: bool = False
     login_tail_ms: int = 80
     live_orders: bool = False
-    login_source: str = "env"
+    login_source: str | None = None
     offline_at: str | None = None
     market_rules: Path | None = None
     state_dir: Path | None = None
+
+    def __post_init__(self):
+        backend, source = connection_defaults(self.backend, self.login_source, live_orders=self.live_orders)
+        if backend != "offline" and (self.scenario != "normal" or self.ticks != 1 or self.offline_at is not None):
+            raise ValueError("synthetic data options require the offline backend")
+        object.__setattr__(self, "backend", backend)
+        object.__setattr__(self, "login_source", source)
 
 
 def load_kgi():

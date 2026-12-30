@@ -62,7 +62,8 @@ def instructions(bridge):
     can_order = any(t.source == "order" for t in bridge.tools.values())
     orders = "已開放委託異動" if can_order else "未開放委託異動"
     hints = [f"SuperPy · {mode}，{orders}。先用任務工具。查就緒狀態用 sp_session_status，"
-             "查時段用 sp_market_status。僅在需要本人帳務時用 sp_kgi_login，無須在對話取得密碼。"]
+             "查時段用 sp_market_status。已獲授權且查帳務或行情需要登入時，用 sp_kgi_login。"
+             "登入失敗時說明原因，不可改用合成資料當作查詢結果。不要在對話索取帳密。"]
     if bridge.config.login_source == "windows":
         hints.append("請用空參數登入。首次登入請使用者在 Windows 視窗輸入，不要在對話索取帳密。"
                      "若使用者取消、逾時或登入失敗，停止本次查詢，等使用者要求重試。"

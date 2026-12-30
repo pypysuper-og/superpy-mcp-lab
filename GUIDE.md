@@ -8,11 +8,13 @@
 
 | 啟動模式 | 資料來自哪裡 | 開始前要準備什麼 |
 | --- | --- | --- |
-| `offline` | 本機合成資料，預設模式 | Python。加上 `--scenario holdings` 可先看到模擬庫存。 |
-| `sdk-test` | 券商測試環境 | SDK、另行申請的測試帳密與測試憑證。美股複委託不走這個環境。 |
-| `sdk-live` | 券商正式環境 | SDK、本人帳號、有效憑證和對應市場權限。 |
+| `sdk-live`（預設） | 券商正式環境 | SDK、本人帳號、有效憑證和對應市場權限。 |
+| `offline`（選用） | 本機合成資料 | Python。明確加上 `--backend offline`，再加 `--scenario holdings` 可看到模擬庫存。 |
+| `sdk-test`（選用） | 券商測試環境 | SDK、獨立申請的測試帳密與測試憑證。美股複委託不走這個環境。 |
 
-啟動時選定環境。要更換環境，先釋放訂閱並登出，再修改主機設定和重新啟動。登出不會撤銷送到券商的委託。
+啟動時選定環境。省略 `--backend` 等同選用正式帳號。列工具、查狀態不會直接登入。需要更換環境時，先釋放訂閱並登出，再修改主機設定和重新啟動。登出不會撤銷送到券商的委託。
+
+Windows 正式帳號預設使用 `--login-source windows`，會沿用同一環境已儲存的登入資料，沒有時才顯示本機視窗。其他平台的正式帳號或券商測試模式預設使用 `--login-source env`。Windows 也能明確選用 `env`。此時請由主機安全傳入正式環境的 `SUPERPY_MCP_LIVE_ID`、`SUPERPY_MCP_LIVE_PASSWORD`，或測試環境的 `SUPERPY_MCP_TEST_ID`、`SUPERPY_MCP_TEST_PASSWORD`。請勿將值寫進設定檔。登入失敗不會改讀另一組或切換為離線模式。
 
 <a id="windows"></a>
 
@@ -30,7 +32,7 @@ py -3.13 -m venv .venv
 (Resolve-Path .\run_mcp.py).Path
 ```
 
-以下是 Codex 的**正式唯讀**設定。把 `command` 與 `run_mcp.py` 改為上面兩個實際路徑。雙引號內的 Windows 路徑可用正斜線。請取代離線區塊，避免同名設定或保留 `--scenario`。
+以下是 Codex 的**正式唯讀**設定。把 `command` 與 `run_mcp.py` 改為上面兩個實際路徑。雙引號內的 Windows 路徑可用正斜線。若之前使用[離線模式](README.md#offline)，請取代整個區塊，避免保留 `--scenario` 或 `--ticks`。
 
 ```toml
 [mcp_servers.superpy_lab]
@@ -87,7 +89,7 @@ tool_timeout_sec = 360
 
 - **先停**　用 `sp_order_discard` 放棄尚未送出的草稿。已送出的委託需另行查詢和處理。
 - **券商測試**　使用 `sdk-test` 並另加 `--allow-test-orders`。使用專用測試帳密與憑證。離線與測試提交需要 `confirm_simulation=true`。
-- **正式交易**　只有確定要開放時，才從正式設定移除 `--read-only` 並加入 `--allow-live-orders`，重新啟動。正式委託、改單與撤單需要本人在本機視窗核對及確認。請逐筆檢查影響範圍，特別留意整戶撤單。
+- **正式交易**　若確定要開放，必須明確指定 `--backend sdk-live` 與 `--allow-live-orders`，移除 `--read-only` 後重新啟動。單靠預設正式環境不會啟用交易。正式委託、改單與撤單需要本人在本機視窗核對及確認。請逐筆檢查影響範圍，特別留意整戶撤單。
 - **結果未明**　預覽核對完成後，`sp_order_submit` 必須沿用該版草稿與請求識別碼。逾時或連線中斷時，保留 `request_id`，先用 `sp_order_status` 和券商委託、成交回報核對。勿重新建立同一筆委託。
 
 正式模式可能產生真實成交、費用和損失。桌面未顯示確認視窗或回覆異常時，先查清楚狀態。請勿將無人看管的主機直接設為可送單。
@@ -95,6 +97,8 @@ tool_timeout_sec = 360
 <a id="help"></a>
 
 ## 常見問題
+
+**為什麼還看到模擬帳戶？** 檢查正在使用的連線與 `sp_session_status`。明確設定的 `--backend offline` 不會被更新覆蓋。若要使用正式帳號，請移除該參數組與合成資料選項，改用含 SDK 的 Python 並重新連線。查狀態確認環境後再登入。
 
 **找不到某個工具。** 先確認連到的主機和工作階段，再核對 `--markets`、`--profile`、`--read-only` 與交易開關。可選市場為 `tw,us,fut,ovfut`，設定檔可選 `all`、`inventory`、`quotes`、`data`、`trade`。選用分析工具需加 `--analytics`，允許結果匯出時還須用 `--exports` 指向既有的專用資料夾。
 

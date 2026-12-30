@@ -7,23 +7,24 @@ import sys
 # -I deliberately ignores PYTHONPATH and the current working directory.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from superpy_mcp.protocol import MAX_LINE, Server, emit, strict_loads
-from superpy_mcp.registry import MODES, PROFILES
+from superpy_mcp.registry import MODES, PROFILES, connection_defaults
 
 
 def parse():
-    p = argparse.ArgumentParser(description="SuperPy MCP · offline by default · explicit broker profiles",
+    p = argparse.ArgumentParser(description="SuperPy MCP · live account by default · sign in on request",
                                 allow_abbrev=False)
-    p.add_argument("--backend", choices=tuple(MODES), default="offline")
-    p.add_argument("--login-source", choices=("env", "windows"), default="env",
-                   help="windows: local sign-in dialog and optional saved login for SDK profiles")
+    p.add_argument("--backend", choices=tuple(MODES),
+                   help="sdk-live (default), sdk-test for the broker sandbox, or offline for synthetic data")
+    p.add_argument("--login-source", choices=("env", "windows"),
+                   help="default: Windows saved login or prompt for live accounts on Windows, env otherwise")
     p.add_argument("--markets", default="tw,us,fut,ovfut", help="comma-separated subset of tw,us,fut,ovfut")
     p.add_argument("--profile", choices=PROFILES, default="all")
     p.add_argument("--read-only", action="store_true", help="hide trading mutations and result exports")
-    p.add_argument("--scenario", default="normal", help="offline broker scenario, see README")
+    p.add_argument("--scenario", help="offline scenario, e.g. holdings (requires --backend offline)")
     p.add_argument("--offline-at", help="offline only, fixed ISO timestamp with UTC offset")
     p.add_argument("--market-rules", type=Path, help="operator-supplied dated market exceptions")
     p.add_argument("--state-dir", type=Path, help="local order receipt folder (offline defaults to memory)")
-    p.add_argument("--ticks", type=int, default=1)
+    p.add_argument("--ticks", type=int, help="number of synthetic ticks (requires --backend offline)")
     p.add_argument("--buffer", type=int, default=2048)
     p.add_argument("--inline", type=int, default=32000, help="inline result limit in Unicode characters")
     p.add_argument("--trace", action="store_true", help="offline only: method counts, entry timestamps")
@@ -40,6 +41,16 @@ def parse():
     p.add_argument("tool", nargs="?")
     p.add_argument("payload", nargs="?", default="{}", help="JSON object or '-' for stdin")
     a = p.parse_args()
+    try:
+        a.backend, a.login_source = connection_defaults(a.backend, a.login_source, live_orders=a.allow_live_orders)
+    except ValueError as exc:
+        p.error(str(exc))
+    if a.backend != "offline" and (a.scenario is not None or a.ticks is not None or a.trace):
+        p.error("synthetic data options require --backend offline")
+    if a.scenario is None:
+        a.scenario = "normal"
+    if a.ticks is None:
+        a.ticks = 1
     if a.offline_at is not None:
         from superpy_mcp.sessions import instant
         if a.backend != "offline" or a.connect:
@@ -66,8 +77,6 @@ def parse():
         p.error("configure broker and permissions only on the owner")
     if a.exports and (not a.analytics or not a.exports.is_dir() or a.read_only):
         p.error("--exports requires --analytics and an existing output folder")
-    if a.backend != "offline" and (a.scenario != "normal" or a.ticks != 1 or a.trace):
-        p.error("offline test switches cannot be used with the SDK")
     if a.allow_live_orders and (a.backend != "sdk-live" or a.read_only):
         p.error("--allow-live-orders requires --backend sdk-live without --read-only")
     if (a.allow_live_orders or a.allow_test_orders) and a.profile not in ("all", "trade"):
