@@ -1,8 +1,8 @@
-# SuperPy MCP Lab 使用手冊
+# SuperPy MCP Lab 使用手冊｜登入、庫存、行情與委託
 
-[回到首頁](README.md)　·　[帳戶與行情](#quotes)　·　[委託](#orders)　·　[排查問題](#help)
+[安裝與設定](README.md#quick-start)　·　[查庫存](#positions)　·　[台指期訂閱](#txf)　·　[委託](#orders)　·　[排查問題](#help)
 
-## 先確認你連到哪裡
+## 正式帳號、離線模式與券商測試環境有什麼差別？
 
 同一個問題，在不同的環境會得到不同來源的答案。先請助手執行 `sp_session_status`，讀取 `backend`、登入狀態和目前可用的功能。這項查詢本身不登入。
 
@@ -18,7 +18,7 @@ Windows 正式帳號預設使用 `--login-source windows`，會沿用同一環�
 
 <a id="windows"></a>
 
-## 在 Windows 查自己的資料
+## 在 Windows 安裝 SuperPy Python SDK 並設定 Codex
 
 建議先確認你能在本機使用[凱基 SuperPy](https://superpy.kgieworld.com.tw/kgipythonapi/)。本版的券商連線使用 [kgisuperpy 2.1.5](https://pypi.org/project/kgisuperpy/2.1.5/)。請使用同一個虛擬環境的 Python。Windows 登入與委託確認視窗還需要可互動的桌面及 Tk。
 
@@ -63,7 +63,27 @@ tool_timeout_sec = 360
 | 追蹤行情 | `sp_quote_watch` 回傳本次的 `watch_id`。後續使用同一個識別碼讀取和停止。 |
 | 核對歷史資料 | `sp_data_coverage` 對照日期與交易日，指出還需確認的缺口與重複項目。 |
 
-### 台指期為什麼要保存兩個代碼？
+<a id="positions"></a>
+
+### 如何分辨沒有持股和沒有收到庫存回報？
+
+問「幫我查所有台股帳戶的 0050」時，助手可用 `sp_positions`，指定 `market=tw` 與 `symbol=0050`。接著問「那美股有哪些持股？」時，改用 `market=us` 並移除 `symbol`，避免沿用台股代碼。
+
+請先核對這次查到了幾戶，再讀持股合計。
+
+| 先看什麼 | 怎麼判讀 |
+| --- | --- |
+| `scope.requested` 與 `scope.covered` | 前者是本次要查的戶數，後者是成功取得回報的戶數。確認兩者是否一致。 |
+| `accounts` 裡某戶的 `state` 是 `empty` | 這一戶有回報，查詢範圍內沒有符合條件的持股。指定 0050 時，只能說這一戶查無 0050。 |
+| `gaps` 列出缺少回報的帳戶 | `PARTIAL` 表示只取得部分結果，合計只涵蓋查詢成功的帳戶。`NEEDS_DATA` 表示這次沒有取得可用結果。缺少的數量請保留為未知。 |
+
+以[離線庫存範例](README.md#offline)為例，查 0050 會得到兩戶回報，一戶 1,250 股，另一戶查無該股票。持有股數與可賣股數應分開看。
+
+<a id="txf"></a>
+
+### 為什麼訂閱台指期 TXF，收到的代碼卻是 TXFA7？
+
+`TXF` 是訂閱用的商品代碼。逐筆行情回報可能帶有合約月份，例如 `TXFA7`。如果只保留代碼剛好等於 `TXF` 的資料，就會漏掉這些回報。
 
 先請助手用 `sp_quote_watch` 開始追蹤。
 
@@ -71,7 +91,7 @@ tool_timeout_sec = 360
 {"action":"start","market":"fut","symbols":["TXF"]}
 ```
 
-[券商的台指期逐筆行情範例](https://superpy.kgieworld.com.tw/kgipythonapi/guide/fut/quoteSubscribeTick)使用商品 `TXF` 訂閱，但回呼可能帶有完整合約。例如 `resolved_symbols` 顯示 `{"TXF":"TXFA7"}` 時，`symbols` 記錄 `TXF` 這路進度，`items` 中保留原始 `TXFA7`。
+當 `resolved_symbols` 顯示 `{"TXF":"TXFA7"}` 時，`symbols` 追蹤原來的 `TXF` 訂閱，`items` 保留回報的 `TXFA7`。可對照[券商的台指期逐筆行情範例](https://superpy.kgieworld.com.tw/kgipythonapi/guide/fut/quoteSubscribeTick)與[本專案可直接執行的離線範例](README.md#offline)。
 
 用 `action=poll` 搭配 `watch_id` 讀取。`has_more` 表示還有未讀內容。`WAITING_FIRST_TICK` 表示等待首筆，`QUIET` 表示這次沒有新成交。一起看 `connection`、`gaps` 和回報時間，避免用固定秒數判定斷線。若發現另一月份，`contract_changed` 會提示核對，兩個月份不會自動合併。
 
@@ -83,7 +103,7 @@ tool_timeout_sec = 360
 
 <a id="orders"></a>
 
-## 委託先預覽，再決定是否送出
+## 如何預覽委託？什麼時候才會送單？
 
 可以先問「幫我準備買進一股 0050，只給我預覽」。`sp_order_prepare` 先使用已知資訊，回覆中缺少的部分由助手依序詢問。請核對市場、帳戶、商品、買賣別、張或股、委託條件、時段與價格。下單合約須另行確認。台股 API 不支援預約單，休市時請勿把委託保留到隔天自動重送。
 
