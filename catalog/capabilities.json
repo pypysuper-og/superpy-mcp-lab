@@ -1,0 +1,1356 @@
+{
+  "rows": [
+    {
+      "tool": "sp_kgi_login",
+      "sdk": "kgi.login",
+      "market": "台股",
+      "kind": "本機登入",
+      "title": "登入凱基帳號",
+      "arguments": "credential_ref, simulation"
+    },
+    {
+      "tool": "sp_login",
+      "sdk": "login",
+      "market": "台股",
+      "kind": "本機登入",
+      "title": "登入凱基帳號",
+      "arguments": "credential_ref, simulation"
+    },
+    {
+      "tool": "sp_show_account",
+      "sdk": "show_account",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "顯示帳號資訊",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_set_Account",
+      "sdk": "set_Account",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "設定交易帳號",
+      "arguments": "account"
+    },
+    {
+      "tool": "sp_login_info",
+      "sdk": "login_info",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "顯示已登入帳號",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_logout",
+      "sdk": "logout",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "登出功能",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_set_disconnect_cb",
+      "sdk": "set_disconnect_cb",
+      "market": "台股",
+      "kind": "回呼轉接",
+      "title": "斷線後重新登入說明",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Order_create_order",
+      "sdk": "Order.create_order",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Order.create_order 建立新委託",
+      "arguments": "action, symbol, qty, price, time_in_force, order_cond, odd_lot, name"
+    },
+    {
+      "tool": "sp_Order_update_order",
+      "sdk": "Order.update_order",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Order.update_order 修改委託",
+      "arguments": "order_id, price, qty"
+    },
+    {
+      "tool": "sp_Order_cancel_order",
+      "sdk": "Order.cancel_order",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Order.cancel_order 刪除委託",
+      "arguments": "order_id"
+    },
+    {
+      "tool": "sp_Order_cancel_order_all",
+      "sdk": "Order.cancel_order_all",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Order.cancel_order_all 刪除所有委託",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Order_get_trades",
+      "sdk": "Order.get_trades",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Order.get_trades 顯示交易資訊",
+      "arguments": "full"
+    },
+    {
+      "tool": "sp_Order_get_deals",
+      "sdk": "Order.get_deals",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Order.get_deals 顯示成交資訊",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Order_get_position",
+      "sdk": "Order.get_position",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Order.get_position 顯示庫存資訊",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Order_contract",
+      "sdk": "Order.contract",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Order.contract 顯示商品資訊",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_Order_TSECreditInfo",
+      "sdk": "Order.TSECreditInfo",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Order.TSECreditInfo 查看信用額度",
+      "arguments": "symbol"
+    },
+    {
+      "tool": "sp_Order_set_event",
+      "sdk": "Order.set_event",
+      "market": "台股",
+      "kind": "回呼轉接",
+      "title": "Order.set_event 設定事件處理",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Account_InventorySum",
+      "sdk": "Account.InventorySum",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Account.InventorySum 證券庫存彙總查詢",
+      "arguments": "FType"
+    },
+    {
+      "tool": "sp_Account_SettleAmtTrial",
+      "sdk": "Account.SettleAmtTrial",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Account.SettleAmtTrial 當日交割金額試算查詢",
+      "arguments": "FType"
+    },
+    {
+      "tool": "sp_Account_SettleAmt",
+      "sdk": "Account.SettleAmt",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Account.SettleAmt 交割金額查詢(3日)查詢",
+      "arguments": "FType"
+    },
+    {
+      "tool": "sp_Account_Inventory",
+      "sdk": "Account.Inventory",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Account.Inventory 庫存損益及即時維持率試算查詢",
+      "arguments": "FType"
+    },
+    {
+      "tool": "sp_Account_RealizePL",
+      "sdk": "Account.RealizePL",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Account.RealizePL 已實現損益查詢",
+      "arguments": "FType, StartDate, EndDate"
+    },
+    {
+      "tool": "sp_Account_SettleAmtDetail",
+      "sdk": "Account.SettleAmtDetail",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Account.SettleAmtDetail 當日交割金額_沖銷明細(非當沖)查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Account_BalanceStatement",
+      "sdk": "Account.BalanceStatement",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Account.BalanceStatement 對帳單查詢",
+      "arguments": "FType, StartDate, EndDate"
+    },
+    {
+      "tool": "sp_Account_OrderReport",
+      "sdk": "Account.OrderReport",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Account.OrderReport 委託資料查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Account_ExecReport",
+      "sdk": "Account.ExecReport",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Account.ExecReport 成交資料查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Quote_subscribe_tick",
+      "sdk": "Quote.subscribe_tick",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Quote.subscribe_tick 訂閲Tick",
+      "arguments": "symbol, odd_lot, version"
+    },
+    {
+      "tool": "sp_Quote_subscribe_bidask",
+      "sdk": "Quote.subscribe_bidask",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Quote.subscribe_bidask 訂閲BidAsk",
+      "arguments": "symbol, odd_lot, version"
+    },
+    {
+      "tool": "sp_Quote_subscribe_all",
+      "sdk": "Quote.subscribe_all",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Quote.subscribe_all 訂閲all",
+      "arguments": "symbol, odd_lot, version"
+    },
+    {
+      "tool": "sp_Quote_subscribe_kbar",
+      "sdk": "Quote.subscribe_kbar",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Quote.subscribe_kbar 訂閲kbar",
+      "arguments": "symbol, minute"
+    },
+    {
+      "tool": "sp_Quote_set_cb_tick",
+      "sdk": "Quote.set_cb_tick",
+      "market": "台股",
+      "kind": "回呼轉接",
+      "title": "Quote.set_cb 設定callback",
+      "arguments": "version"
+    },
+    {
+      "tool": "sp_Quote_set_cb_bidask",
+      "sdk": "Quote.set_cb_bidask",
+      "market": "台股",
+      "kind": "回呼轉接",
+      "title": "Quote.set_cb 設定callback",
+      "arguments": "version"
+    },
+    {
+      "tool": "sp_Quote_set_cb_all",
+      "sdk": "Quote.set_cb_all",
+      "market": "台股",
+      "kind": "回呼轉接",
+      "title": "Quote.set_cb 設定callback",
+      "arguments": "version"
+    },
+    {
+      "tool": "sp_Quote_set_cb_kbar",
+      "sdk": "Quote.set_cb_kbar",
+      "market": "台股",
+      "kind": "回呼轉接",
+      "title": "Quote.set_cb 設定callback",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Quote_set_cb_event",
+      "sdk": "Quote.set_cb_event",
+      "market": "台股",
+      "kind": "回呼轉接",
+      "title": "Quote.set_cb_event 設定event",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Quote_get_subscriptions",
+      "sdk": "Quote.get_subscriptions",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Quote.get_subscriptions 查看當前訂閲",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Quote_unsubscribe",
+      "sdk": "Quote.unsubscribe",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Quote.unsubscribe 取消指定訂閲",
+      "arguments": "label"
+    },
+    {
+      "tool": "sp_Quote_unsubscribe_all",
+      "sdk": "Quote.unsubscribe_all",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Quote.unsubscribe_all 取消全部訂閲",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SWQuote_subscribe",
+      "sdk": "SWQuote.subscribe",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "SWQuote.subscribe 訂閲行情",
+      "arguments": "symbol, odd"
+    },
+    {
+      "tool": "sp_kgi_SWQuote_status_remarks",
+      "sdk": "kgi.SWQuote_status_remarks",
+      "market": "台股",
+      "kind": "模組函式",
+      "title": "status_remarks轉換工具",
+      "arguments": "num"
+    },
+    {
+      "tool": "sp_kgi_SWQuote_raise_fall_remarks",
+      "sdk": "kgi.SWQuote_raise_fall_remarks",
+      "market": "台股",
+      "kind": "模組函式",
+      "title": "raise_fall_remarks轉換工具",
+      "arguments": "num"
+    },
+    {
+      "tool": "sp_SWQuote_set_cb",
+      "sdk": "SWQuote.set_cb",
+      "market": "台股",
+      "kind": "回呼轉接",
+      "title": "SWQuote.set_cb 設定callback",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SWQuote_set_event",
+      "sdk": "SWQuote.set_event",
+      "market": "台股",
+      "kind": "回呼轉接",
+      "title": "SWQuote.set_event 設定event",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SWQuote_get_subscriptions",
+      "sdk": "SWQuote.get_subscriptions",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "SWQuote.get_subscriptions 查看當前訂閲",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SWQuote_unsubscribe",
+      "sdk": "SWQuote.unsubscribe",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "SWQuote.unsubscribe 取消指定訂閲",
+      "arguments": "label"
+    },
+    {
+      "tool": "sp_SWQuote_unsubscribe_all",
+      "sdk": "SWQuote.unsubscribe_all",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "SWQuote.unsubscribe_all 取消全部訂閲",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Data_get_snapshots",
+      "sdk": "Data.get_snapshots",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Data.get_snapshots 取得市場快照",
+      "arguments": "data"
+    },
+    {
+      "tool": "sp_Data_get_table",
+      "sdk": "Data.get_table",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Data.get_table 取得數據清單",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_Data_get",
+      "sdk": "Data.get",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Data.get 取得指定清單數據",
+      "arguments": "table, *args"
+    },
+    {
+      "tool": "sp_MSMP_get_table",
+      "sdk": "MSMP.get_table",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "MSMP.get_table 取得資料清單",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_MSMP_get",
+      "sdk": "MSMP.get",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "MSMP.get 取得指定清單數據",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_MSMP_msmp_to_dic",
+      "sdk": "MSMP.msmp_to_dic",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "MSMP.msmp_to_dic 轉成回測用格式",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_backtest",
+      "sdk": "backtest",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "backtest 回測",
+      "arguments": "data, symbol, date, qty, sig_value, open_value, open_shift, close_value, close_shift, longsig, longout, shortsig, shortout, tax, fee, slippage, earn, loss, moveloss, max_hold, continuous_wins, force_exit, benchmark, messages, _maxtrades"
+    },
+    {
+      "tool": "sp_result_dashboard",
+      "sdk": "result.dashboard",
+      "market": "台股",
+      "kind": "結果操作",
+      "title": "dashboard 儀錶板",
+      "arguments": "path, view, page_size"
+    },
+    {
+      "tool": "sp_result_plotly",
+      "sdk": "result.plotly",
+      "market": "台股",
+      "kind": "結果操作",
+      "title": "plotly 績效圖表",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_result_save",
+      "sdk": "result.save",
+      "market": "台股",
+      "kind": "結果操作",
+      "title": "save 儲存檔案",
+      "arguments": "save_path, fig"
+    },
+    {
+      "tool": "sp_kgi_login",
+      "sdk": "kgi.login",
+      "market": "美股複委託",
+      "kind": "本機登入",
+      "title": "登入凱基帳號",
+      "arguments": "credential_ref, simulation"
+    },
+    {
+      "tool": "sp_login",
+      "sdk": "login",
+      "market": "美股複委託",
+      "kind": "本機登入",
+      "title": "登入凱基帳號",
+      "arguments": "credential_ref, simulation"
+    },
+    {
+      "tool": "sp_show_account",
+      "sdk": "show_account",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "顯示帳號資訊",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_set_SubAccount",
+      "sdk": "set_SubAccount",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "設定交易帳號",
+      "arguments": "account"
+    },
+    {
+      "tool": "sp_login_info",
+      "sdk": "login_info",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "顯示已登入帳號",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_logout",
+      "sdk": "logout",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "登出功能",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_set_disconnect_cb",
+      "sdk": "set_disconnect_cb",
+      "market": "美股複委託",
+      "kind": "回呼轉接",
+      "title": "斷線後重新登入說明",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SubOrder_create_order",
+      "sdk": "SubOrder.create_order",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubOrder.create_order 建立新委託",
+      "arguments": "action, symbol, qty, price, currency, name"
+    },
+    {
+      "tool": "sp_SubOrder_update_order",
+      "sdk": "SubOrder.update_order",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubOrder.update_order 修改委託",
+      "arguments": "org_seq, price, qty"
+    },
+    {
+      "tool": "sp_SubOrder_cancel_order",
+      "sdk": "SubOrder.cancel_order",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubOrder.cancel_order刪除委託",
+      "arguments": "org_seq"
+    },
+    {
+      "tool": "sp_SubOrder_cancel_order_all",
+      "sdk": "SubOrder.cancel_order_all",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubOrder.cancel_order_all 刪除全部委託",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SubOrder_get_trades",
+      "sdk": "SubOrder.get_trades",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubOrder.get_trades 顯示交易資訊",
+      "arguments": "full"
+    },
+    {
+      "tool": "sp_SubOrder_get_deals",
+      "sdk": "SubOrder.get_deals",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubOrder.get_deals 顯示成交資訊",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SubOrder_get_position",
+      "sdk": "SubOrder.get_position",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubOrder.get_position 顯示庫存資訊",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SubOrder_contract",
+      "sdk": "SubOrder.contract",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubOrder.contract 取得美股商品資訊",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_SubOrder_set_event",
+      "sdk": "SubOrder.set_event",
+      "market": "美股複委託",
+      "kind": "回呼轉接",
+      "title": "SubOrder.set_event 設定事件處理",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SubAccount_StockPositionReport",
+      "sdk": "SubAccount.StockPositionReport",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubAccount.StockPositionReport 股票庫存部位查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SubAccount_DeliveryReport",
+      "sdk": "SubAccount.DeliveryReport",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubAccount.DeliveryReport 當日交割金額查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SubAccount_PositionDetailReport",
+      "sdk": "SubAccount.PositionDetailReport",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubAccount.PositionDetailReport 整戶部位明細查詢",
+      "arguments": "market, currency"
+    },
+    {
+      "tool": "sp_SubAccount_OrderReport",
+      "sdk": "SubAccount.OrderReport",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubAccount.OrderReport 當日委託查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SubAccount_ExecReport",
+      "sdk": "SubAccount.ExecReport",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "SubAccount.ExecReport 當日成交明細查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_USQuote_subscribe_tick",
+      "sdk": "USQuote.subscribe_tick",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USQuote.subscribe_tick 訂閲Tick",
+      "arguments": "symbol, version"
+    },
+    {
+      "tool": "sp_USQuote_subscribe_bidask",
+      "sdk": "USQuote.subscribe_bidask",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USQuote.subscribe_bidask 訂閲BidAsk",
+      "arguments": "symbol"
+    },
+    {
+      "tool": "sp_USQuote_subscribe_all",
+      "sdk": "USQuote.subscribe_all",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USQuote.subscribe_all 訂閲all",
+      "arguments": "symbol, version"
+    },
+    {
+      "tool": "sp_USQuote_subscribe_kbar",
+      "sdk": "USQuote.subscribe_kbar",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USQuote.subscribe_kbar 訂閲kbar",
+      "arguments": "symbol, minute"
+    },
+    {
+      "tool": "sp_USQuote_set_cb_tick",
+      "sdk": "USQuote.set_cb_tick",
+      "market": "美股複委託",
+      "kind": "回呼轉接",
+      "title": "USQuote.set_cb 設定callback",
+      "arguments": "version"
+    },
+    {
+      "tool": "sp_USQuote_set_cb_bidask",
+      "sdk": "USQuote.set_cb_bidask",
+      "market": "美股複委託",
+      "kind": "回呼轉接",
+      "title": "USQuote.set_cb 設定callback",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_USQuote_set_cb_all",
+      "sdk": "USQuote.set_cb_all",
+      "market": "美股複委託",
+      "kind": "回呼轉接",
+      "title": "USQuote.set_cb 設定callback",
+      "arguments": "version"
+    },
+    {
+      "tool": "sp_USQuote_set_cb_kbar",
+      "sdk": "USQuote.set_cb_kbar",
+      "market": "美股複委託",
+      "kind": "回呼轉接",
+      "title": "USQuote.set_cb 設定callback",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_USQuote_set_cb_event",
+      "sdk": "USQuote.set_cb_event",
+      "market": "美股複委託",
+      "kind": "回呼轉接",
+      "title": "USQuote.set_cb_event 設定event",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_USQuote_get_subscriptions",
+      "sdk": "USQuote.get_subscriptions",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USQuote.get_subscriptions 查看當前訂閲",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_USQuote_unsubscribe",
+      "sdk": "USQuote.unsubscribe",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USQuote.unsubscribe 取消指定訂閲",
+      "arguments": "label"
+    },
+    {
+      "tool": "sp_USQuote_unsubscribe_all",
+      "sdk": "USQuote.unsubscribe_all",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USQuote.unsubscribe_all 取消全部訂閲",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_USData_get_snapshots",
+      "sdk": "USData.get_snapshots",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USData.get_snapshots 取得市場快照",
+      "arguments": "*args"
+    },
+    {
+      "tool": "sp_USData_get_table",
+      "sdk": "USData.get_table",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USData.get_table 取得數據清單",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_USData_get",
+      "sdk": "USData.get",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USData.get 取得指定清單數據",
+      "arguments": "table, *args"
+    },
+    {
+      "tool": "sp_USMSMP_get_table",
+      "sdk": "USMSMP.get_table",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USMSMP.get_table 取得資料清單",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_USMSMP_get",
+      "sdk": "USMSMP.get",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USMSMP.get 取得指定清單數據",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_USMSMP_msmp_to_dic",
+      "sdk": "USMSMP.msmp_to_dic",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "USMSMP.msmp_to_dic 轉成回測用格式",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_backtest",
+      "sdk": "backtest",
+      "market": "美股複委託",
+      "kind": "對應方法",
+      "title": "backtest 回測",
+      "arguments": "data, symbol, date, qty, sig_value, open_value, open_shift, close_value, close_shift, longsig, longout, shortsig, shortout, tax, fee, slippage, earn, loss, moveloss, max_hold, continuous_wins, force_exit, benchmark, messages, _maxtrades"
+    },
+    {
+      "tool": "sp_result_dashboard",
+      "sdk": "result.dashboard",
+      "market": "美股複委託",
+      "kind": "結果操作",
+      "title": "dashboard 儀錶板",
+      "arguments": "path, view, page_size"
+    },
+    {
+      "tool": "sp_result_plotly",
+      "sdk": "result.plotly",
+      "market": "美股複委託",
+      "kind": "結果操作",
+      "title": "plotly 績效圖表",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_result_save",
+      "sdk": "result.save",
+      "market": "美股複委託",
+      "kind": "結果操作",
+      "title": "save 儲存檔案",
+      "arguments": "save_path, fig"
+    },
+    {
+      "tool": "sp_kgi_login",
+      "sdk": "kgi.login",
+      "market": "國內期選",
+      "kind": "本機登入",
+      "title": "登入凱基帳號",
+      "arguments": "credential_ref, simulation"
+    },
+    {
+      "tool": "sp_login",
+      "sdk": "login",
+      "market": "國內期選",
+      "kind": "本機登入",
+      "title": "登入凱基帳號",
+      "arguments": "credential_ref, simulation"
+    },
+    {
+      "tool": "sp_show_account",
+      "sdk": "show_account",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "顯示帳號資訊",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_set_FutAccount",
+      "sdk": "set_FutAccount",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "設定交易帳號",
+      "arguments": "account"
+    },
+    {
+      "tool": "sp_login_info",
+      "sdk": "login_info",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "顯示已登入帳號",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_logout",
+      "sdk": "logout",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "登出功能",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_set_disconnect_cb",
+      "sdk": "set_disconnect_cb",
+      "market": "國內期選",
+      "kind": "回呼轉接",
+      "title": "斷線後重新登入說明",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutOrder_create_order",
+      "sdk": "FutOrder.create_order",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutOrder.create_order 建立新委託",
+      "arguments": "action, symbol, qty, price, time_in_force, position_effect"
+    },
+    {
+      "tool": "sp_FutOrder_update_order",
+      "sdk": "FutOrder.update_order",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutOrder.update_order 修改委託",
+      "arguments": "order_id, price, qty"
+    },
+    {
+      "tool": "sp_FutOrder_cancel_order",
+      "sdk": "FutOrder.cancel_order",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutOrder.cancel_order 刪除委託",
+      "arguments": "order_id"
+    },
+    {
+      "tool": "sp_FutOrder_cancel_order_all",
+      "sdk": "FutOrder.cancel_order_all",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutOrder.cancel_order_all 刪除全部委託",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutOrder_get_trades",
+      "sdk": "FutOrder.get_trades",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutOrder.get_trades 顯示交易資訊",
+      "arguments": "full"
+    },
+    {
+      "tool": "sp_FutOrder_get_deals",
+      "sdk": "FutOrder.get_deals",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutOrder.get_deals 顯示成交資訊",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutOrder_set_event",
+      "sdk": "FutOrder.set_event",
+      "market": "國內期選",
+      "kind": "回呼轉接",
+      "title": "FutOrder.set_event 設定事件處理",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutAccount_PositionSum",
+      "sdk": "FutAccount.PositionSum",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutAccount.PositionSum 最新部位彙總",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutAccount_PositionDetail",
+      "sdk": "FutAccount.PositionDetail",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutAccount.PositionDetail 部位明細",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutAccount_COVER",
+      "sdk": "FutAccount.COVER",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutAccount.COVER 平倉查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutAccount_COVERDetail",
+      "sdk": "FutAccount.COVERDetail",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutAccount.COVERDetail 平倉明細查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutAccount_Margin",
+      "sdk": "FutAccount.Margin",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutAccount.Margin 權益數查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutAccount_Margin_EX",
+      "sdk": "FutAccount.Margin_EX",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutAccount.Margin_EX 權益數查詢（支援人民幣、國內外可出金金額）",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutAccount_OrderReport",
+      "sdk": "FutAccount.OrderReport",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutAccount.OrderReport 委託資料查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutAccount_ExecReport",
+      "sdk": "FutAccount.ExecReport",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutAccount.ExecReport 成交資料查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutQuote_subscribe_tick",
+      "sdk": "FutQuote.subscribe_tick",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutQuote.subscribe_tick 訂閲Tick",
+      "arguments": "symbol"
+    },
+    {
+      "tool": "sp_FutQuote_subscribe_bidask",
+      "sdk": "FutQuote.subscribe_bidask",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutQuote.subscribe_bidask 訂閲BidAsk",
+      "arguments": "symbol"
+    },
+    {
+      "tool": "sp_FutQuote_subscribe_all",
+      "sdk": "FutQuote.subscribe_all",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutQuote.subscribe_all訂閲all",
+      "arguments": "symbol"
+    },
+    {
+      "tool": "sp_FutQuote_set_cb_tick",
+      "sdk": "FutQuote.set_cb_tick",
+      "market": "國內期選",
+      "kind": "回呼轉接",
+      "title": "FutQuote.set_cb 設定callback",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutQuote_set_cb_bidask",
+      "sdk": "FutQuote.set_cb_bidask",
+      "market": "國內期選",
+      "kind": "回呼轉接",
+      "title": "FutQuote.set_cb 設定callback",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutQuote_set_cb_all",
+      "sdk": "FutQuote.set_cb_all",
+      "market": "國內期選",
+      "kind": "回呼轉接",
+      "title": "FutQuote.set_cb 設定callback",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutQuote_set_cb_event",
+      "sdk": "FutQuote.set_cb_event",
+      "market": "國內期選",
+      "kind": "回呼轉接",
+      "title": "FutQuote.set_cb_event 設定event",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutQuote_get_subscriptions",
+      "sdk": "FutQuote.get_subscriptions",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutQuote.get_subscriptions 查看當前訂閲",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_FutQuote_unsubscribe",
+      "sdk": "FutQuote.unsubscribe",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutQuote.unsubscribe 取消指定訂閲",
+      "arguments": "label"
+    },
+    {
+      "tool": "sp_FutQuote_unsubscribe_all",
+      "sdk": "FutQuote.unsubscribe_all",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "FutQuote.unsubscribe_all 取消全部訂閲",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SWQuote_subscribe",
+      "sdk": "SWQuote.subscribe",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "SWQuote.subscribe 訂閲行情",
+      "arguments": "symbol, odd"
+    },
+    {
+      "tool": "sp_kgi_SWQuote_status_remarks",
+      "sdk": "kgi.SWQuote_status_remarks",
+      "market": "國內期選",
+      "kind": "模組函式",
+      "title": "status_remarks轉換工具",
+      "arguments": "num"
+    },
+    {
+      "tool": "sp_kgi_SWQuote_raise_fall_remarks",
+      "sdk": "kgi.SWQuote_raise_fall_remarks",
+      "market": "國內期選",
+      "kind": "模組函式",
+      "title": "raise_fall_remarks轉換工具",
+      "arguments": "num"
+    },
+    {
+      "tool": "sp_SWQuote_set_cb",
+      "sdk": "SWQuote.set_cb",
+      "market": "國內期選",
+      "kind": "回呼轉接",
+      "title": "SWQuote.set_cb 設定callback",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SWQuote_set_event",
+      "sdk": "SWQuote.set_event",
+      "market": "國內期選",
+      "kind": "回呼轉接",
+      "title": "SWQuote.set_event 設定event",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SWQuote_get_subscriptions",
+      "sdk": "SWQuote.get_subscriptions",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "SWQuote.get_subscriptions 查看當前訂閲",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_SWQuote_unsubscribe",
+      "sdk": "SWQuote.unsubscribe",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "SWQuote.unsubscribe 取消指定訂閲",
+      "arguments": "label"
+    },
+    {
+      "tool": "sp_SWQuote_unsubscribe_all",
+      "sdk": "SWQuote.unsubscribe_all",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "SWQuote.unsubscribe_all 取消全部訂閲",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Data_get_table",
+      "sdk": "Data.get_table",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "Data.get_table 取得數據清單",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_Data_get",
+      "sdk": "Data.get",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "Data.get 取得指定清單數據",
+      "arguments": "table, *args"
+    },
+    {
+      "tool": "sp_backtest",
+      "sdk": "backtest",
+      "market": "國內期選",
+      "kind": "對應方法",
+      "title": "backtest 回測",
+      "arguments": "data, symbol, date, qty, sig_value, open_value, open_shift, close_value, close_shift, longsig, longout, shortsig, shortout, tax, fee, slippage, earn, loss, moveloss, max_hold, continuous_wins, force_exit, benchmark, messages, _maxtrades"
+    },
+    {
+      "tool": "sp_result_dashboard",
+      "sdk": "result.dashboard",
+      "market": "國內期選",
+      "kind": "結果操作",
+      "title": "dashboard 儀錶板",
+      "arguments": "path, view, page_size"
+    },
+    {
+      "tool": "sp_result_plotly",
+      "sdk": "result.plotly",
+      "market": "國內期選",
+      "kind": "結果操作",
+      "title": "plotly 績效圖表",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_result_save",
+      "sdk": "result.save",
+      "market": "國內期選",
+      "kind": "結果操作",
+      "title": "save 儲存檔案",
+      "arguments": "save_path, fig"
+    },
+    {
+      "tool": "sp_kgi_login",
+      "sdk": "kgi.login",
+      "market": "國外期選",
+      "kind": "本機登入",
+      "title": "登入凱基帳號",
+      "arguments": "credential_ref, simulation"
+    },
+    {
+      "tool": "sp_login",
+      "sdk": "login",
+      "market": "國外期選",
+      "kind": "本機登入",
+      "title": "登入凱基帳號",
+      "arguments": "credential_ref, simulation"
+    },
+    {
+      "tool": "sp_show_account",
+      "sdk": "show_account",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "顯示帳號資訊",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_set_OvfutAccount",
+      "sdk": "set_OvfutAccount",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "設定交易帳號",
+      "arguments": "account"
+    },
+    {
+      "tool": "sp_login_info",
+      "sdk": "login_info",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "顯示已登入帳號",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_logout",
+      "sdk": "logout",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "登出功能",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_set_disconnect_cb",
+      "sdk": "set_disconnect_cb",
+      "market": "國外期選",
+      "kind": "回呼轉接",
+      "title": "斷線後重新登入說明",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutOrder_create_order",
+      "sdk": "OvfutOrder.create_order",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutOrder.create_order 建立新委託",
+      "arguments": "exchange, action, com_id, cp, com_ym, strike_price, action2, com_id2, cp2, com_ym2, strike_price2, qty, price, price_type, stop_price, time_in_force, daytrade, position_effect"
+    },
+    {
+      "tool": "sp_OvfutOrder_update_order",
+      "sdk": "OvfutOrder.update_order",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutOrder.update_order 修改委託",
+      "arguments": "order_id, price, qty, stop_price"
+    },
+    {
+      "tool": "sp_OvfutOrder_cancel_order",
+      "sdk": "OvfutOrder.cancel_order",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutOrder.cancel_order 刪除委託",
+      "arguments": "order_id"
+    },
+    {
+      "tool": "sp_OvfutOrder_cancel_order_all",
+      "sdk": "OvfutOrder.cancel_order_all",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutOrder.cancel_order_all 刪除全部委託",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutOrder_get_trades",
+      "sdk": "OvfutOrder.get_trades",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutOrder.get_trades 顯示交易資訊",
+      "arguments": "full"
+    },
+    {
+      "tool": "sp_OvfutOrder_get_deals",
+      "sdk": "OvfutOrder.get_deals",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutOrder.get_deals 顯示成交資訊",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutOrder_contract",
+      "sdk": "OvfutOrder.contract",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutOrder.contract 取得外期商品資訊",
+      "arguments": "待確認"
+    },
+    {
+      "tool": "sp_OvfutOrder_set_event",
+      "sdk": "OvfutOrder.set_event",
+      "market": "國外期選",
+      "kind": "回呼轉接",
+      "title": "OvfutOrder.set_event 設定事件處理",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutAccount_PositionSum",
+      "sdk": "OvfutAccount.PositionSum",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutAccount.PositionSum 最新部位彙總",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutAccount_PositionDetail",
+      "sdk": "OvfutAccount.PositionDetail",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutAccount.PositionDetail 部位明細",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutAccount_COVER",
+      "sdk": "OvfutAccount.COVER",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutAccount.COVER 平倉查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutAccount_COVERDetail",
+      "sdk": "OvfutAccount.COVERDetail",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutAccount.COVERDetail 平倉明細查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutAccount_Margin",
+      "sdk": "OvfutAccount.Margin",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutAccount.Margin 權益數查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutAccount_Margin_EX",
+      "sdk": "OvfutAccount.Margin_EX",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutAccount.Margin_EX 權益數查詢（支援人民幣、國內外可出金金額）",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutAccount_OrderReport",
+      "sdk": "OvfutAccount.OrderReport",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutAccount.OrderReport 委託資料查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_OvfutAccount_ExecReport",
+      "sdk": "OvfutAccount.ExecReport",
+      "market": "國外期選",
+      "kind": "對應方法",
+      "title": "OvfutAccount.ExecReport 成交資料查詢",
+      "arguments": ""
+    },
+    {
+      "tool": "sp_Data_contract",
+      "sdk": "Data.contract",
+      "market": "台股",
+      "kind": "對應方法",
+      "title": "Data.contract 取得台股合約資料",
+      "arguments": "type"
+    }
+  ]
+}
