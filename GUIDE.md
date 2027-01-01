@@ -1,10 +1,10 @@
 # SuperPy MCP Lab 使用手冊｜登入、庫存、行情與委託
 
-[安裝與設定](README.md#quick-start)　·　[查庫存](#positions)　·　[台指期訂閱](#txf)　·　[委託](#orders)　·　[排查問題](#help)
+[安裝](README.md#quick-start)　·　[通用設定](README.md#connect)　·　[AI Agent 範例](README.md#clients)　·　[查庫存](#positions)　·　[台指期訂閱](#txf)　·　[委託](#orders)　·　[排查問題](#help)
 
 ## 正式帳號、離線模式與券商測試環境有什麼差別？
 
-同一個問題，在不同的環境會得到不同來源的答案。先請助手執行 `sp_session_status`，讀取 `backend`、登入狀態和目前可用的功能。這項查詢本身不登入。
+同一個問題，在不同的環境會得到不同來源的答案。先請助手執行 `sp_session_status`，讀取環境 `backend` 和登入狀態 `logged_in`。這項查詢本身不登入。
 
 | 啟動模式 | 資料來自哪裡 | 開始前要準備什麼 |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Windows 正式帳號預設使用 `--login-source windows`，會沿用同一環�
 
 <a id="windows"></a>
 
-## 在 Windows 安裝 SuperPy Python SDK 並設定 Codex
+## 在 Windows 安裝 SuperPy Python SDK 並連接 AI Agent
 
 建議先確認你能在本機使用[凱基 SuperPy](https://superpy.kgieworld.com.tw/kgipythonapi/)。本版的券商連線使用 [kgisuperpy 2.1.5](https://pypi.org/project/kgisuperpy/2.1.5/)。請使用同一個虛擬環境的 Python。Windows 登入與委託確認視窗還需要可互動的桌面及 Tk。
 
@@ -32,17 +32,21 @@ py -3.13 -m venv .venv
 (Resolve-Path .\run_mcp.py).Path
 ```
 
-以下是 Codex 的**正式唯讀**設定。把 `command` 與 `run_mcp.py` 改為上面兩個實際路徑。雙引號內的 Windows 路徑可用正斜線。若之前使用[離線模式](README.md#offline)，請取代整個區塊，避免保留 `--scenario` 或 `--ticks`。
+最後兩行會分別顯示 Python 執行檔和 `run_mcp.py` 的完整路徑。先用同一個 Python 確認正式唯讀模式能啟動。這一步不會登入或讀取帳密。
 
-```toml
-[mcp_servers.superpy_lab]
-command = "C:/Tools/superpy-mcp-lab/.venv/Scripts/python.exe"
-args = ["-I", "-B", "-X", "utf8", "C:/Tools/superpy-mcp-lab/run_mcp.py", "--backend", "sdk-live", "--login-source", "windows", "--read-only"]
-startup_timeout_sec = 45
-tool_timeout_sec = 360
+```powershell
+.\.venv\Scripts\python.exe -I -B -X utf8 .\run_mcp.py --backend sdk-live --read-only call sp_session_status '{}'
 ```
 
-1. 重新連接後先問「你看得到哪個 SuperPy 環境？先不要登入。」確認是 `sdk-live`，且未開放委託異動。
+看到 `"backend":"sdk-live"` 和 `"logged_in":false`，表示已選用正式環境，正在等待登入。實際登入時才會驗證帳號與憑證。
+
+### 接上本機 MCP 伺服器
+
+依[通用設定](README.md#connect)在 AI Agent 裡填入這兩個完整路徑，或套用[對應的主機範例](README.md#clients)。JSON 和 TOML 內的 Windows 路徑可用正斜線。若之前使用[離線模式](README.md#offline)，請換回正式唯讀參數，移除 `--scenario`、`--ticks` 等合成資料選項。
+
+主機會以 `stdio` 啟動並維持 Python 程序。上面的 `call sp_session_status '{}'` 只用於命令列檢查，請勿加進主機的啟動參數。登入、查詢及訂閱請使用同一條連線。
+
+1. 重新連接後先問「請查目前的 SuperPy 環境和各市場是否開放委託異動，先不要登入。」正式唯讀範例的 `backend` 應為 `sdk-live`，`markets` 內各市場的 `orders_enabled` 都應為 `false`，工具清單也不應出現 `sp_order_submit`。
 2. 準備好再要求登入。本機視窗會顯示環境和交易權限。只在該視窗輸入帳密。若選擇儲存，驗證成功後才交由 Windows 認證管理員保管。測試與正式登入分開保存。
 3. 已有本程式可用的 Windows 登入資料時，後續登入可以直接沿用。如要換人，先登出，再請助手以 `sp_kgi_login` 的 `prompt=true` 叫出視窗。關閉或取消後等待新的指示。
 4. 使用完畢請要求停止本次行情追蹤並登出。若只想讓助手看庫存，可在 `args` 增加 `"--profile", "inventory"`。
@@ -120,7 +124,13 @@ tool_timeout_sec = 360
 
 **為什麼還看到模擬帳戶？** 檢查正在使用的連線與 `sp_session_status`。明確設定的 `--backend offline` 不會被更新覆蓋。若要使用正式帳號，請移除該參數組與合成資料選項，改用含 SDK 的 Python 並重新連線。查狀態確認環境後再登入。
 
+**主機只讓我填網址。** 本版使用本機 `stdio`，需要能執行 Python 的 MCP 主機。請找「本機程序」或「Command (stdio)」選項，依[通用設定](README.md#connect)填入執行檔與參數。若主機只支援遠端 HTTP，無法直接接入本版。
+
+**沒有看到 Windows 登入視窗。** 已儲存的登入資料可能已經生效，請先查 `sp_session_status`。若收到 `login_ui_unavailable`，請確認啟動 Python 的程序在你能操作的 Windows 桌面上執行，且該 Python 支援 Tk。使用遠端工作區或容器時，先確認 MCP 伺服器實際在哪台電腦執行。不要把帳密貼到對話裡。
+
 **找不到某個工具。** 先確認連到的主機和工作階段，再核對 `--markets`、`--profile`、`--read-only` 與交易開關。可選市場為 `tw,us,fut,ovfut`，設定檔可選 `all`、`inventory`、`quotes`、`data`、`trade`。選用分析工具需加 `--analytics`，允許結果匯出時還須用 `--exports` 指向既有的專用資料夾。
+
+**同一組設定在不同 AI Agent 看到的工具數不同。** 請先重新載入工具清單，並確認主機有沒有工具數量限制。自行開發 MCP 用戶端時，若 `tools/list` 回傳 `nextCursor`，請把它當作下一次請求的 `cursor`，直到回覆不再包含 `nextCursor`。只查持股時可用 `--profile inventory --read-only` 縮小清單。
 
 **在終端機直接啟動後沒看到畫面。** 預設是 stdio，程式正在等待 MCP 主機送來訊息。檢查單一設定可加 `list` 列工具。每次獨立執行 `call` 都是新程序。需要連續登入與查詢時，使用同一個 MCP 連線或一次 `batch`。
 

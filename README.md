@@ -2,15 +2,16 @@
   <img src="assets/hero.png" width="100%" alt="SuperPy MCP Lab，夜色中一座斜張橋連起台北的兩岸">
 </p>
 
-<h1 align="center">SuperPy MCP Lab｜用對話查庫存、追行情</h1>
+<h1 align="center">SuperPy MCP Lab｜讓你的 AI Agent 連上 SuperPy</h1>
 
 <p align="center">
-  在 Codex 查台股與美股複委託庫存、追蹤台指期行情，送單前先看委託預覽。<br>
+  用你熟悉的 AI Agent 查台股與美股複委託庫存、追蹤台指期行情，送單前先核對委託預覽。<br>
   SuperPy MCP Lab 是台灣社群維護的非官方 MCP 伺服器，透過本機的凱基 SuperPy Python SDK 連線。
 </p>
 
 <p align="center">
-  A local Model Context Protocol (MCP) server for KGI SuperPy. Query stock holdings, track futures quotes and preview orders.
+  An open-source Model Context Protocol (MCP) server for AI agents that support local stdio.<br>
+  Use KGI SuperPy to check holdings, track futures quotes and preview orders.
 </p>
 
 <p align="center">
@@ -21,10 +22,12 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">安裝與設定</a>　·　<a href="#connect">接上 Codex</a>　·　<a href="#broker">首次登入</a>　·　<a href="#offline">離線模式</a>　·　<a href="#faq">常見問題</a>　·　<a href="GUIDE.md">使用手冊</a>
+  <a href="#quick-start">安裝</a>　·　<a href="#connect">通用設定</a>　·　<a href="#clients">AI Agent 範例</a>　·　<a href="#broker">首次登入</a>　·　<a href="#offline">離線試用</a>　·　<a href="#faq">常見問題</a>　·　<a href="GUIDE.md">使用手冊</a>
 </p>
 
-> **Preview 預覽版**　預設使用正式帳號登入（`sdk-live`）。啟動、列出工具或查狀態時都不會自動登入。正式下單、改單與撤單須另行啟用，送出前由本人在本機視窗確認。正式委託可能成交。只想試用可選[離線模式](#offline)。
+**我的 AI Agent 能用嗎？** 請在 MCP 設定裡找「本機程序」或「Command (stdio)」。如果你的 AI Agent 能啟動本機 Python 程序，透過標準輸入輸出呼叫 MCP 工具，就可以依[通用設定](#connect)連接。只接受遠端伺服器網址的服務無法直接連接本版。
+
+> **Preview 預覽版**　預設使用正式環境（`sdk-live`）。啟動、列出工具或查狀態都不會自動登入。正式下單、改單與撤單須另行啟用，送出前由本人在本機視窗確認。正式委託可能成交。只想試用可選[離線模式](#offline)。
 
 ## 如何一次查多個台股帳戶的庫存？
 
@@ -50,32 +53,83 @@
 ## 如何安裝 SuperPy MCP Lab？
 
 1. 到 [GitHub Releases 下載預覽版](https://github.com/pypysuper-og/superpy-mcp-lab/releases)，選擇檔名以 `superpy-mcp-lab-v` 開頭的 ZIP。解壓後進入含有 `run_mcp.py` 的資料夾。
-2. 要查自己的帳戶，先準備有 [凱基 SuperPy API](https://superpy.kgieworld.com.tw/kgipythonapi/) 使用權限的帳號與有效憑證。若要用合成資料，可直接看[離線設定](#offline)。
-3. 以下以 Windows 和 Python 3.13 為例。請使用已安裝 [kgisuperpy 2.1.5](https://pypi.org/project/kgisuperpy/2.1.5/) 的 Python 環境。還沒安裝 SDK，請依[環境準備步驟](GUIDE.md#windows)取得 Python 和伺服器的完整路徑。
-
-在 PowerShell 用同一個 Python 環境確認啟動設定。這一步不會讀取帳密。
+2. 選擇資料來源。想先看範例，準備 Python 即可，請用[離線模式](#offline)。要查自己的帳戶，需先取得[凱基 SuperPy API](https://superpy.kgieworld.com.tw/kgipythonapi/) 使用權限與有效憑證，並依[環境準備步驟](GUIDE.md#windows)安裝 [kgisuperpy 2.1.5](https://pypi.org/project/kgisuperpy/2.1.5/)。
+3. 記下 Python 執行檔與 `run_mcp.py` 的完整路徑。以下以 Windows 和 Python 3.13 為例。在解壓後的資料夾開啟 PowerShell，用準備給 AI Agent 的 Python 執行以下指令。
 
 ```powershell
-python -I -B -X utf8 .\run_mcp.py call sp_session_status '{}'
+python -c "import sys; print(sys.executable)"
+(Resolve-Path .\run_mcp.py).Path
 ```
 
-看到 `"backend":"sdk-live"` 和 `"logged_in":false`，表示已選用正式環境，正在等待登入。這只確認啟動設定，實際登入時才會驗證帳號、憑證與 SDK。
+若使用手冊中的虛擬環境，請把第一行的 `python` 換成 `.\.venv\Scripts\python.exe`，確保 AI Agent 用到已安裝 SDK 的那個 Python。
 
 <a id="connect"></a>
 
-## 如何在 Codex 設定 SuperPy MCP 伺服器？
+## 如何讓 AI Agent 啟動 SuperPy MCP Lab？
 
-在 [Codex 的 MCP 設定](https://developers.openai.com/codex/mcp)（`config.toml`）加入下列區塊。把 `command` 改成安裝了 SDK 的 Python 執行檔，另一個路徑改成解壓後的 `run_mcp.py`。已有同名區塊時，直接修改原區塊。
+在 AI Agent 的設定中新增本機 MCP 伺服器。下表是**正式唯讀**設定，可查詢庫存、追蹤行情及預覽委託。請把兩個範例路徑換成上一步取得的完整路徑。
+
+| 欄位 | 填入內容 |
+| --- | --- |
+| 名稱 | `superpy_lab` |
+| 連線方式 | `stdio`（本機程序） |
+| 執行檔 `command` | `C:/Tools/superpy-mcp-lab/.venv/Scripts/python.exe` |
+| 參數 `args` | `["-I", "-B", "-X", "utf8", "C:/Tools/superpy-mcp-lab/run_mcp.py", "--backend", "sdk-live", "--read-only"]` |
+
+若畫面要求逐項新增參數，請按順序一項填一格，略去方括號、逗號和引號。只想試用時，請在啟動前把 `--backend sdk-live` 換成 `--backend offline --scenario holdings`，保留 `--read-only`。可對照[完整離線參數](#offline)。
+
+<a id="clients"></a>
+
+## 各 AI Agent 設定範例
+
+展開你使用的 AI Agent，選一種方式即可。以下都沿用上表的正式唯讀設定。已有同名伺服器時，請修改原有項目，保留其他伺服器設定。
+
+<details>
+<summary><strong>Claude Code</strong>　使用專案的 <code>.mcp.json</code></summary>
+
+在專案根目錄的 [`.mcp.json`](https://code.claude.com/docs/en/mcp) 加入 `superpy_lab`。載入專案時先核對啟動指令，再允許使用。個人電腦的路徑請留在本機。
+
+```json
+{
+  "mcpServers": {
+    "superpy_lab": {
+      "type": "stdio",
+      "command": "C:/Tools/superpy-mcp-lab/.venv/Scripts/python.exe",
+      "args": ["-I", "-B", "-X", "utf8", "C:/Tools/superpy-mcp-lab/run_mcp.py", "--backend", "sdk-live", "--read-only"]
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>Codex</strong>　使用 <code>config.toml</code></summary>
+
+在個人 [MCP 設定檔 `config.toml`](https://developers.openai.com/codex/mcp) 加入以下區塊。最後兩行分別設定啟動和工具呼叫的逾時秒數，預留時間讓你操作登入視窗。
 
 ```toml
 [mcp_servers.superpy_lab]
 command = "C:/Tools/superpy-mcp-lab/.venv/Scripts/python.exe"
-args = ["-I", "-B", "-X", "utf8", "C:/Tools/superpy-mcp-lab/run_mcp.py"]
+args = ["-I", "-B", "-X", "utf8", "C:/Tools/superpy-mcp-lab/run_mcp.py", "--backend", "sdk-live", "--read-only"]
 startup_timeout_sec = 45
 tool_timeout_sec = 360
 ```
 
-省略 `--backend` 時使用正式環境。Windows 預設使用本機登入視窗或已儲存的登入資料。若先前套用離線範例，請移除 `"--backend", "offline"` 和 `"--scenario", "holdings"`，再重新載入設定。明確指定的環境會保留。
+</details>
+
+<details>
+<summary><strong>VS Code／GitHub Copilot</strong>　使用「MCP: Add Server」</summary>
+
+在 VS Code 的命令選擇區執行 [`MCP: Add Server`](https://code.visualstudio.com/docs/agent-customization/mcp-servers)，選擇 `Command (stdio)`，輸入下方整行指令。伺服器名稱填 `superpy_lab`，選擇儲存位置並核對啟動指令。路徑有空格時，請用雙引號包住完整路徑。
+
+```text
+C:/Tools/superpy-mcp-lab/.venv/Scripts/python.exe -I -B -X utf8 C:/Tools/superpy-mcp-lab/run_mcp.py --backend sdk-live --read-only
+```
+
+</details>
+
+儲存後，請在主機重新連接 `superpy_lab`，再問「請用 `sp_session_status` 確認目前的環境和登入狀態，先不要登入。」新啟動的正式唯讀範例應顯示 `sdk-live`、尚未登入。離線範例應顯示 `offline`。若與預期不同，請先[檢查啟動設定](GUIDE.md#help)。
 
 <a id="broker"></a>
 
@@ -89,9 +143,7 @@ tool_timeout_sec = 360
 2. Windows 第一次會開啟本機視窗。請核對環境與權限後輸入帳密。勾選記住登入資料並通過驗證後，下次登入可以沿用。
 3. 取得帳戶後，助手按戶查詢並列出查不到的部分。取消或登入失敗時會停在該步驟，不會切換到模擬資料。
 
-上面的設定未開放正式委託異動。若還需要限制結果匯出，可用[正式唯讀設定](GUIDE.md#windows)。其他支援標準輸入輸出（stdio）的 MCP 主機可沿用相同的 `command` 與 `args`。
-
-**請勿把帳密、憑證或完整帳號貼進聊天、設定檔或 GitHub。** 正式唯讀仍會讀取個人金融資料，請先確認目前使用的 AI 主機與服務適合處理這些資訊。
+**請勿把帳密、憑證或完整帳號貼進聊天、設定檔或 GitHub。** 正式唯讀仍會讀取個人金融資料。MCP 伺服器在本機執行，查詢結果會交給 AI Agent，可能進入模型服務或對話紀錄。請先確認你願意分享哪些資料。
 
 [帳戶與行情](GUIDE.md#quotes)　·　[委託預覽與確認](GUIDE.md#orders)　·　[常見問題](GUIDE.md#help)
 
@@ -99,13 +151,15 @@ tool_timeout_sec = 360
 
 ## 如何離線試用，不登入券商？
 
-不想連券商時，明確加上 `--backend offline`。離線模式使用本機合成資料，基本功能只需 Python 標準函式庫。若要在 Codex 看到模擬持股，可以把上方設定的 `args` 整行換成下方內容，修改路徑後重新連接。
+離線模式使用本機合成資料，只需 Python 標準函式庫。依[通用設定](#connect)將 `command` 指向本機 Python，將 `args` 的值換成以下清單。請改用你自己的 `run_mcp.py` 路徑。
 
-```toml
-args = ["-I", "-B", "-X", "utf8", "C:/Tools/superpy-mcp-lab/run_mcp.py", "--backend", "offline", "--scenario", "holdings"]
+```json
+["-I", "-B", "-X", "utf8", "C:/Tools/superpy-mcp-lab/run_mcp.py", "--backend", "offline", "--scenario", "holdings", "--read-only"]
 ```
 
-重新連接後，請助手確認 `sp_session_status` 顯示 `offline`，再用模擬帳戶查 0050。若要直接看台指期回報，可在 PowerShell 執行以下離線範例。
+重新連接後，可以直接問「先確認 `sp_session_status` 是 `offline`，再用模擬帳戶查各戶的 0050 股數。若不是離線模式就停止。」預期查到兩戶，合計 1,250 股。要改查自己的帳戶，請先登出，換回[正式唯讀設定](#connect)，移除合成資料參數後重新連接。
+
+若想直接看台指期回報，可在 PowerShell 執行以下離線範例。
 
 ```powershell
 @'
@@ -127,11 +181,11 @@ SuperPy MCP Lab 是台灣社群維護的開源專案，採 MIT 授權。它透�
 
 ### 支援哪些市場？如何只使用庫存相關工具？
 
-本版涵蓋台股、美股複委託、國內期貨與選擇權、國外期貨與選擇權。不同市場的查詢和委託功能有差異，實際可用範圍取決於帳戶權限與啟動設定。主要想查持股時，可以在 [Codex 設定](GUIDE.md#windows)的 `args` 加入 `"--profile", "inventory"`，保留登入、帳戶和庫存等相關工具。
+本版涵蓋台股、美股複委託、國內期貨與選擇權、國外期貨與選擇權。不同市場的查詢和委託功能有差異，實際可用範圍取決於帳戶權限與啟動設定。主要想查持股時，可以在[通用設定](#connect)的 `args` 末尾加入 `"--profile", "inventory"`，保留登入、帳戶和庫存等相關工具。
 
-### 用 Codex 查庫存會自動下單嗎？
+### 請 AI Agent 查庫存會自動下單嗎？
 
-不會。上面的 Codex 設定可以查詢和預覽，沒有開啟正式委託異動。需要交易時，請先閱讀[委託預覽與本人確認](GUIDE.md#orders)。正式送出的委託可能成交。
+不會。上面的正式唯讀範例可以查詢和預覽，沒有開啟正式委託異動。需要交易時，請先閱讀[委託預覽與本人確認](GUIDE.md#orders)。正式送出的委託可能成交。
 
 <a id="community"></a>
 

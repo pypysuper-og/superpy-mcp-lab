@@ -156,7 +156,9 @@ class WindowsLogin:
         except Problem:
             raise
         except Exception:
-            raise Problem("login_ui_unavailable", "無法顯示本機登入視窗。請在 Windows 互動桌面開啟 Codex。") from None
+            raise Problem("login_ui_unavailable",
+                          "無法顯示本機登入視窗。請確認 MCP 伺服器在可操作的 Windows 桌面上執行，"
+                          "且啟動伺服器的 Python 支援 Tk。") from None
         require_active(cancel)
         if entry is None:
             raise Problem("login_cancelled", "已取消本次登入，未連線券商。")
